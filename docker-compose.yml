@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  card:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=file:/app/data/dev.db
+      - PORT=3000
+    volumes:
+      - db-data:/app/data
+
+volumes:
+  db-data:

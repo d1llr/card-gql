@@ -1,0 +1,45 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  title     String
+  summary   String
+  yearsExp  Float
+  location  String
+  telegram  String
+  github    String
+  leetcode  String
+  email     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  skills     Skill[]
+  experience Experience[]
+}
+
+model Skill {
+  id        Int     @id @default(autoincrement())
+  category  String
+  name      String
+  profile   Profile @relation(fields: [profileId], references: [id])
+  profileId Int
+}
+
+model Experience {
+  id        Int     @id @default(autoincrement())
+  company   String
+  role      String
+  period    String
+  highlight String
+  profile   Profile @relation(fields: [profileId], references: [id])
+  profileId Int
+}
